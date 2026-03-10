@@ -96,7 +96,7 @@ const ChatWidget = () => {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:5000/api/chat", {
+      const res = await axios.post("http://localhost:5005/api/chat", {
         message: userMessage.text,
       });
 
@@ -220,9 +220,8 @@ const ChatWidget = () => {
               <button
                 onClick={sendMessage}
                 disabled={loading || !input.trim()}
-                className={`px-4 py-2 rounded-full text-white transition ${
-                  input.trim() ? "bg-primary" : "bg-gray-400"
-                }`}
+                className={`px-4 py-2 rounded-full text-white transition ${input.trim() ? "bg-primary" : "bg-gray-400"
+                  }`}
               >
                 Send
               </button>
