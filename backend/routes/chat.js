@@ -14,10 +14,17 @@ router.post("/", (req, res) => {
 
   // Call Python script
   const pythonScript = path.join(__dirname, "../python/query.py");
-  const python = spawn("python", [pythonScript, userQuestion]);
+  const python = spawn("python3", [pythonScript, userQuestion]);
 
   let result = "";
   let errorOutput = "";
+
+  python.on("error", (err) => {
+    console.error("Failed to start subprocess:", err);
+    if (!res.headersSent) {
+      return res.status(500).json({ reply: "Error starting AI model (Python not found or failed)." });
+    }
+  });
 
   python.stdout.on("data", (data) => {
     result += data.toString();

@@ -9,4 +9,4 @@ app.use(express.json());
 
 app.use("/api/chat", chatRouter);
 
-app.listen(5000, () => console.log("Server running on port 5000"));
+app.listen(5005, () => console.log("Server running on port 5005"));
